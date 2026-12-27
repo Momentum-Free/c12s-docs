@@ -3,6 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 
 // Extend built-in video attributes and also accept React-style camelCase for MDX ergonomics (autoPlay, playsInline, etc.).
 type VideoAttrs = HTMLAttributes<'video'> & {
+  loading?: 'lazy' | 'eager';
   autoPlay?: boolean;
   playsInline?: boolean;
   controlsList?: string;
