@@ -48,6 +48,8 @@ export default defineConfig({
   },
 
   vite: {
+    // Keep min-width queries usable where the mobile fallback is needed.
+    build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari15.4', 'ios15.4'] },
     plugins: [tailwindcss()],
   },
 });
