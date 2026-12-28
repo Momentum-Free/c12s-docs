@@ -1,0 +1,58 @@
+---
+import MobileMenuToggle from '@astrojs/starlight/components/MobileMenuToggle.astro';
+---
+
+<MobileMenuToggle />
+
+<script>
+  if (!('popover' in HTMLElement.prototype) && 'inert' in HTMLElement.prototype) {
+    const button = document.querySelector<HTMLButtonElement>('.sl-menu-button')!;
+    const pane = document.getElementById('starlight__sidebar')!;
+    const desktop = matchMedia('(min-width: 50rem)');
+    const expanded = () => button.getAttribute('aria-expanded') === 'true';
+
+    function setOpen(open: boolean) {
+      button.setAttribute('aria-expanded', String(open));
+      document.body.toggleAttribute('data-menu-open', open);
+      document.querySelectorAll('.main-frame, .sl-skip-link').forEach(el => el.toggleAttribute('inert', open));
+    }
+
+    button.setAttribute('aria-controls', pane.id);
+    setOpen(false);
+    button.addEventListener('click', () => setOpen(!expanded()));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && expanded()) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    function dismiss({ target, type }: Event) {
+      if (!expanded() || !(target instanceof Element) || button.contains(target)) return;
+      if (!pane.contains(target) || (type === 'click' && target.closest('a'))) setOpen(false);
+    }
+    // Search stops click propagation and can also open from a shortcut.
+    document.addEventListener('click', dismiss, true);
+    document.addEventListener('focusin', dismiss);
+    desktop.addEventListener('change', () => setOpen(false));
+  }
+</script>
+
+<style is:global>
+  @media not all and (min-width: 50rem) {
+    /* Without popovers or a working toggle, keep the links after the article. */
+    @supports not selector(:popover-open) {
+      .sidebar { order: 1; }
+      .sl-menu-button:not([aria-expanded]) { display: none; }
+      .sl-menu-button:not([aria-expanded]) ~ #starlight__sidebar {
+        position: static;
+        display: block;
+      }
+    }
+
+    .sl-menu-button[aria-expanded='false'] ~ #starlight__sidebar,
+    .sl-menu-button[aria-expanded='false'] .close-menu,
+    .sl-menu-button[aria-expanded='true'] .open-menu { display: none; }
+    .sl-menu-button[aria-expanded='true'] .close-menu { display: block; }
+    body[data-menu-open] { overflow: hidden; }
+  }
+</style>
