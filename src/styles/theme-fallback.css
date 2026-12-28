@@ -1,0 +1,4 @@
+/* Starlight uses :has() to show just the selected theme icon. */
+@supports not selector(:has(*)) {
+  starlight-theme-select .label-icon { display: none; }
+}

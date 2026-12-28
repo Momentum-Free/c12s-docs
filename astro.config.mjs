@@ -7,6 +7,9 @@ import sidebarMenu from './sidebar-menu';
 
 // https://astro.build/config
 export default defineConfig({
+  // Keep the full portrait when Starlight requests a square hero image from Sharp.
+  image: { objectFit: 'outside' },
+
   integrations: [
     starlight({
       title: 'App & Bots Documentation',
@@ -22,6 +25,8 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/Momentum-Free/c12s-docs' },
       ],
       sidebar: sidebarMenu,
+      customCss: ['./src/styles/theme-fallback.css'],
+      components: { MobileMenuToggle: './src/components/MobileMenuToggle.astro' },
     }),
     sitemap({
         // Docs: https://docs.astro.build/en/guides/integrations-guide/sitemap/
@@ -44,6 +49,8 @@ export default defineConfig({
   },
 
   vite: {
+    // Keep min-width queries usable where the mobile fallback is needed.
+    build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari15.4', 'ios15.4'] },
     plugins: [tailwindcss()],
   },
 });
