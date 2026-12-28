@@ -7,6 +7,9 @@ import sidebarMenu from './sidebar-menu';
 
 // https://astro.build/config
 export default defineConfig({
+  // Keep the full portrait when Starlight requests a square hero image from Sharp.
+  image: { objectFit: 'outside' },
+
   integrations: [
     starlight({
       title: 'App & Bots Documentation',
