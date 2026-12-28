@@ -25,6 +25,7 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/Momentum-Free/c12s-docs' },
       ],
       sidebar: sidebarMenu,
+      customCss: ['./src/styles/theme-fallback.css'],
       components: { MobileMenuToggle: './src/components/MobileMenuToggle.astro' },
     }),
     sitemap({
